@@ -1,0 +1,52 @@
+=== BUOC 4.1: TRUOC KHI REFACTOR ===
+$ npm test
+
+> test
+> node --test
+
+ok 1 - Booking API (14/14)
+ok 2 - date helpers (7/7)
+ok 3 - Booking API safety (6/6)
+1..3
+# tests 27
+# suites 3
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+$ node scripts/capture-responses.js before.txt
+Recorded 15 responses to before.txt
+
+--- Noi dung before.txt ---
+POST /api/bookings {"roomId":1,"owner":"Nam","title":"Mẫu","date":"2030-03-04","startTime":"09:00","endTime":"10:00"}
+  -> 201 {"ok":true}
+POST /api/bookings {"roomId":1,"owner":"Nam","title":"Mẫu","date":"2030-03-04","startTime":"09:00","endTime":"10:00"}
+  -> 409 {"error":"Phòng đã có người đặt trong giờ này"}
+POST /api/bookings 
+  -> 400 {"error":"Dữ liệu không hợp lệ"}
+POST /api/bookings {bad
+  -> 400 {"error":"Dữ liệu không hợp lệ"}
+POST /api/bookings null
+  -> 400 {"error":"Thông tin chưa hợp lệ"}
+PATCH /api/bookings/1/cancel 
+  -> 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]}
+PATCH /api/bookings/2/cancel {bad
+  -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/2/cancel null
+  -> 200 {"ok":true,"id":2,"status":"cancelled","cancelledIds":[2]}
+POST /api/bookings/3/cancel 
+  -> 200 {"ok":true,"id":3,"status":"cancelled","cancelledIds":[3]}
+PATCH /api/bookings/4/reschedule 
+  -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/4/reschedule {bad
+  -> 400 {"error":"Dữ liệu không hợp lệ"}
+PATCH /api/bookings/4/reschedule null
+  -> 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"}
+PATCH /api/bookings/4/reschedule {"startTime":"10:00","endTime":"11:00"}
+  -> 200 {"ok":true,"id":4,"startTime":"10:00","endTime":"11:00"}
+GET /api/bookings 
+  -> 200 [{"id":1,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Họp nhóm tuần","date":"2027-03-15","startTime":"09:00","endTime":"10:00","status":"cancelled","seriesId":null},{"id":3,"roomId":2,"roomName":"Phòng Trúc","owner":"Hà","title":"Phỏng vấn","date":"2027-03-15","startTime":"13:30","endTime":"14:30","status":"cancelled","seriesId":null},{"id":2,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2027-03-16","startTime":"14:00","endTime":"15:30","status":"cancelled","seriesId":null},{"id":4,"roomId":1,"roomName":"Phòng Sen","owner":"Nam","title":"Mẫu","date":"2030-03-04","startTime":"10:00","endTime":"11:00","status":"booked","seriesId":null}]
+GET /api/rooms?date=2030-03-04 
+  -> 200 [{"id":1,"name":"Phòng Sen","capacity":6,"bookedSlots":[{"startTime":"10:00","endTime":"11:00"}]},{"id":2,"name":"Phòng Trúc","capacity":10,"bookedSlots":[]},{"id":3,"name":"Phòng Mai","capacity":20,"bookedSlots":[]}]

@@ -1,0 +1,33 @@
+=== BUOC 4.3 & 4.4: SAU KHI REFACTOR, DIFF VA COMMIT RIENG ===
+$ npm test
+
+> test
+> node --test
+
+ok 1 - Booking API (14/14)
+ok 2 - date helpers (7/7)
+ok 3 - Booking API safety (6/6)
+1..3
+# tests 27
+# suites 3
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+$ node scripts/capture-responses.js after.txt
+Recorded 15 responses to after.txt
+
+$ git diff --no-index before.txt after.txt
+(khong co khac biet, exit code = 0)
+
+$ git show --stat 5adca6d
+commit 5adca6d27cc8e954729428fbca6662b6e2af63c7
+Author: giahung123456 <dogiahungtplc@gmail.com>
+Date:   Wed Dec 30 14:24:08 2026 +0700
+
+    Refactor duplicated request body reading into readJsonBody
+
+ server/index.js | 50 ++++++++++++++++++++++----------------------------
+ 1 file changed, 22 insertions(+), 28 deletions(-)
